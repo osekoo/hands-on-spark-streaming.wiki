@@ -1,6 +1,5 @@
-# Data Streaming Final Project
 
-## **Final Project: Real-Time Fraud Detection Pipeline**
+# **Final Project: Real-Time Fraud Detection Pipeline**
 
 ### **Goal**
 
