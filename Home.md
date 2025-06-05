@@ -26,7 +26,7 @@ Build a real-time analytics pipeline that:
 ## **Data Format — Transaction Event (JSON)**
 
 **Example of function to generate data sample**
-```
+```python
 import json
 import random
 from datetime import datetime, timedelta
