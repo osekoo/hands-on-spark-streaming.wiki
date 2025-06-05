@@ -1,0 +1,97 @@
+# Data Streaming Final Project
+
+## **Final Project: Real-Time Fraud Detection Pipeline**
+
+### **Goal**
+
+Build a real-time analytics pipeline that:
+
+* Ingests simulated payment transaction events from Kafka,
+* Processes the stream with Spark Structured Streaming,
+* Detects potentially fraudulent patterns,
+* Outputs results to a dashboard sink or a file.
+
+
+## **Project Overview**
+
+| Component | Technology Used                                 |
+| --------- | ----------------------------------------------- |
+| Ingestion | Kafka Producer (Python)                         |
+| Streaming | Spark Structured Streaming (Scala or PySpark)   |
+| Detection | Spark windowed aggregations + filters           |
+| Output    | Parquet sink, console, or Kafka topic           |
+| Optional  | Local dashboard (e.g., with Flask or Streamlit) |
+
+
+## **Data Format — Transaction Event (JSON)**
+
+```json
+{
+  "user_id": "u1234",
+  "transaction_id": "t-001",
+  "amount": 185.20,
+  "currency": "EUR",
+  "timestamp": "2025-06-04T10:12:33Z",
+  "location": "Paris",
+  "method": "credit_card"
+}
+```
+
+
+## **Project Steps**
+
+### 1. Kafka Producer (Python)
+
+* Simulate 10–100 transactions per second
+* Random but realistic data (multiple users, different amounts, timestamps, locations)
+* Push data to Kafka topic: `transactions`
+
+### 2. Spark Streaming Pipeline
+
+* Read stream from Kafka topic `transactions`
+* Parse and transform JSON
+* Apply logic such as:
+
+  * Flag high-value transactions over a threshold (e.g. > 1000€)
+  * Detect more than 3 transactions from same user in < 1 minute
+  * Detect transactions in multiple countries within 5 minutes
+
+```scala
+.withWatermark("timestamp", "5 minutes")
+.groupBy(window($"timestamp", "1 minute"), $"user_id")
+.count()
+```
+
+### 3. Output
+
+* Write suspicious events to a Kafka topic `fraud-alerts` or to a `parquet` file
+* Optionally: update a dashboard or print to console
+
+
+## **Bonus: Visualization (Optional)**
+
+* Consume `fraud-alerts` with a Python script
+* Display flagged events in a simple web UI using Flask or Streamlit
+
+---
+
+## **Evaluation Criteria**
+
+| Criteria                                | Points |
+| --------------------------------------- | ------ |
+| Kafka producer implemented and sending  | 10     |
+| Spark pipeline correctly reading stream | 10     |
+| JSON parsing and schema enforcement     | 10     |
+| At least 2 fraud detection rules        | 20     |
+| Output to sink (file, Kafka, console)   | 10     |
+| Code quality and structure              | 10     |
+| Bonus: live dashboard or alert system   | +10    |
+
+
+## **Deliverables**
+
+* Source code for producer and Spark app
+* Sample output or logs
+* ReadMe with instructions to run locally with Docker (Kafka + Spark)
+* (Optional) Screenshot or link to dashboard
+
