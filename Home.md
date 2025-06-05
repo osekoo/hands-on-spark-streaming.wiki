@@ -25,7 +25,7 @@ Build a real-time analytics pipeline that:
 
 ## **Data Format — Transaction Event (JSON)**
 
-** Example of function to generate data sample **
+**Example of function to generate data sample**
 ```
 
 from faker import Faker
