@@ -27,6 +27,10 @@ Build a real-time analytics pipeline that:
 
 **Example of function to generate data sample**
 ```
+import json
+import random
+from datetime import datetime, timedelta
+from pathlib import Path
 
 from faker import Faker
 
@@ -46,6 +50,14 @@ def generate_transaction(start_time, delta_seconds):
         "location": fake.city(),
         "method": random.choice(["credit_card", "debit_card", "paypal", "crypto"])
     }
+
+
+output_file = Path("transactions.json")
+
+with output_file.open("w") as f:
+    for i in range(rows):
+        print(f"\rGenerating transaction {i}/{rows}", end="")
+        f.write(json.dumps(generate_transaction(ref_start_time, i)) + "\n")
 ```
 
 **Example of data structure**
@@ -77,7 +89,7 @@ def generate_transaction(start_time, delta_seconds):
 * Parse and transform JSON
 * Apply logic such as:
 
-  * Flag high-value transactions over a threshold (e.g. > 1000€)
+  * Flag high-value transactions over a threshold (e.g. > 1000)
   * Detect more than 3 transactions from same user in < 1 minute
   * Detect transactions in multiple countries within 5 minutes
 
