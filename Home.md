@@ -25,6 +25,31 @@ Build a real-time analytics pipeline that:
 
 ## **Data Format — Transaction Event (JSON)**
 
+** Example of function to generate data sample **
+```
+
+from faker import Faker
+
+fake = Faker()
+rows = 10_000_000
+ref_start_time = datetime(2025, 6, 1, 0, 0, 0)
+
+
+def generate_transaction(start_time, delta_seconds):
+    timestamp = start_time + timedelta(seconds=delta_seconds)
+    return {
+        "user_id": f"u{random.randint(1000, 9999)}",
+        "transaction_id": f"t-{i:07}",
+        "amount": round(random.uniform(5.0, 5000.0), 2),
+        "currency": random.choice(["EUR", "USD", "GBP"]),
+        "timestamp": timestamp.isoformat(),
+        "location": fake.city(),
+        "method": random.choice(["credit_card", "debit_card", "paypal", "crypto"])
+    }
+```
+
+**Example of data structure**
+
 ```json
 {
   "user_id": "u1234",
