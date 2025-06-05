@@ -35,7 +35,7 @@ from pathlib import Path
 from faker import Faker
 
 fake = Faker()
-rows = 10_000_000
+rows = 1_000_000
 ref_start_time = datetime(2025, 6, 1, 0, 0, 0)
 
 
