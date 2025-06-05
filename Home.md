@@ -116,13 +116,13 @@ with output_file.open("w") as f:
 
 | Criteria                                | Points |
 | --------------------------------------- | ------ |
-| Kafka producer implemented and sending  | 10     |
-| Spark pipeline correctly reading stream | 10     |
-| JSON parsing and schema enforcement     | 10     |
-| At least 2 fraud detection rules        | 20     |
-| Output to sink (file, Kafka, console)   | 10     |
-| Code quality and structure              | 10     |
-| Bonus: live dashboard or alert system   | +10    |
+| Kafka producer implemented and sending  | 03     |
+| Spark pipeline correctly reading stream | 03     |
+| JSON parsing and schema enforcement     | 03     |
+| At least 2 fraud detection rules        | 06     |
+| Output to sink (file, Kafka, console)   | 03     |
+| Code quality and structure              | 02     |
+| Bonus: live dashboard or alert system   | +02    |
 
 
 ## **Deliverables**
