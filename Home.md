@@ -18,7 +18,7 @@ Build a real-time analytics pipeline that:
 | Ingestion | Kafka Producer (Python)                         |
 | Streaming | Spark Structured Streaming (Scala or PySpark)   |
 | Detection | Spark windowed aggregations + filters           |
-| Output    | Parquet sink, console, or Kafka topic           |
+| Output    | Parquet sink, console, and Kafka topic          |
 | Optional  | Local dashboard (e.g., with Flask or Streamlit) |
 
 
@@ -100,8 +100,8 @@ with output_file.open("w") as f:
 
 ### 3. Output
 
-* Write suspicious events to a Kafka topic `fraud-alerts` or to a `parquet` file
-* Optionally: update a dashboard or print to console
+* Write suspicious events to a Kafka topic `fraud-alerts`, to a `parquet` file and to console
+* Optionally: update a dashboard
 
 
 ## **Bonus: Visualization (Optional)**
@@ -109,7 +109,6 @@ with output_file.open("w") as f:
 * Consume `fraud-alerts` with a Python script
 * Display flagged events in a simple web UI using Flask or Streamlit
 
----
 
 ## **Evaluation Criteria**
 
@@ -118,7 +117,7 @@ with output_file.open("w") as f:
 | Kafka producer implemented and sending  | 03     |
 | Spark pipeline correctly reading stream | 03     |
 | JSON parsing and schema enforcement     | 03     |
-| At least 2 fraud detection rules        | 06     |
+| At least 3 fraud detection rules        | 06     |
 | Output to sink (file, Kafka, console)   | 03     |
 | Code quality and structure              | 02     |
 | Bonus: live dashboard or alert system   | +02    |
